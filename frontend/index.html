@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta
+    name="description"
+    content="Convert text into natural-sounding speech using IBM Watson Text to Speech."
+  >
+  <title>IBM Watson Text-to-Speech</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="hero">
+      <p class="eyebrow">Cloud AI Application</p>
+      <h1>IBM Watson Text-to-Speech</h1>
+      <p class="subtitle">
+        Convert written text into natural-sounding audio through a secure
+        Node.js API powered by IBM Watson.
+      </p>
+    </section>
+
+    <section class="card" aria-labelledby="converter-title">
+      <div class="card-header">
+        <div>
+          <h2 id="converter-title">Speech Generator</h2>
+          <p>Enter up to 5,000 characters and choose a voice.</p>
+        </div>
+        <span id="character-count" class="counter">0 / 5000</span>
+      </div>
+
+      <form id="tts-form">
+        <label for="text-input">Text</label>
+        <textarea
+          id="text-input"
+          name="text"
+          maxlength="5000"
+          required
+          placeholder="Type the text you want to convert into speech..."
+        >Hello, this is an IBM Watson Text-to-Speech demonstration.</textarea>
+
+        <label for="voice-select">Voice</label>
+        <select id="voice-select" name="voice">
+          <option value="en-US_AllisonV3Voice">English — Allison</option>
+          <option value="en-US_MichaelV3Voice">English — Michael</option>
+          <option value="fr-FR_ReneeV3Voice">French — Renee</option>
+          <option value="es-ES_EnriqueV3Voice">Spanish — Enrique</option>
+          <option value="de-DE_BirgitV3Voice">German — Birgit</option>
+        </select>
+
+        <button id="submit-button" type="submit">
+          Generate Speech
+        </button>
+      </form>
+
+      <div
+        id="status"
+        class="status"
+        role="status"
+        aria-live="polite"
+      >Ready.</div>
+
+      <audio id="audio-player" controls hidden></audio>
+
+      <a id="download-link" class="download-link" href="#" hidden>
+        Download generated audio
+      </a>
+    </section>
+  </main>
+
+  <footer>
+    Built with IBM Watson, Node.js, Express, and Docker.
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
